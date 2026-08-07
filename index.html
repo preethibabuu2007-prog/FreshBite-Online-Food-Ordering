@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FreshBite - Online Food Ordering Platform" />
+  <title>FreshBite | Online Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header class="navbar">
+    <a class="brand" href="#home"><span class="brand-mark">🍕</span><span>Fresh<span>Bite</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#menu">Menu</a>
+      <a href="#offers">Offers</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="wishlistBtn" title="Wishlist">♡</button>
+      <button class="cart-btn" id="cartBtn">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+      <button class="login-btn" id="loginBtn">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">🔥 Fresh food. Fast delivery.</span>
+        <h1>Good food,<br><em>good mood.</em></h1>
+        <p>Discover delicious meals from your favourite local restaurants and get them delivered hot and fresh to your door.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="primary-btn">Order Now →</a>
+          <a href="#restaurants" class="secondary-btn">Explore Restaurants</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>500+</strong><span>Restaurants</span></div>
+          <div><strong>10k+</strong><span>Happy customers</span></div>
+          <div><strong>30 min</strong><span>Avg. delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle"></div>
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="Fresh pizza">
+        <div class="floating-card card-rating">⭐ 4.9 <small>Top rated</small></div>
+        <div class="floating-card card-delivery">🚴 <b>30 min</b><small>Free delivery</small></div>
+      </div>
+    </section>
+
+    <section class="section categories">
+      <div class="section-head"><div><span class="eyebrow">WHAT'S ON YOUR MIND?</span><h2>Browse by category</h2></div></div>
+      <div class="category-grid">
+        <button class="category-card active" data-category="All"><span>🍽️</span><b>All</b></button>
+        <button class="category-card" data-category="Pizza"><span>🍕</span><b>Pizza</b></button>
+        <button class="category-card" data-category="Burger"><span>🍔</span><b>Burgers</b></button>
+        <button class="category-card" data-category="Indian"><span>🍛</span><b>Indian</b></button>
+        <button class="category-card" data-category="Asian"><span>🍜</span><b>Asian</b></button>
+        <button class="category-card" data-category="Dessert"><span>🍰</span><b>Desserts</b></button>
+        <button class="category-card" data-category="Drinks"><span>🥤</span><b>Drinks</b></button>
+      </div>
+    </section>
+
+    <section id="restaurants" class="section restaurants-section">
+      <div class="section-head">
+        <div><span class="eyebrow">DISCOVER NEARBY</span><h2>Popular restaurants</h2></div>
+        <div class="filters">
+          <select id="cuisineFilter"><option value="All">All cuisines</option><option>Italian</option><option>Indian</option><option>American</option><option>Asian</option></select>
+          <select id="ratingFilter"><option value="0">Any rating</option><option value="4.5">4.5+ rating</option><option value="4.7">4.7+ rating</option></select>
+          <select id="priceFilter"><option value="0">Any price</option><option value="300">Under ₹300</option><option value="500">Under ₹500</option></select>
+        </div>
+      </div>
+      <div id="restaurantGrid" class="restaurant-grid"></div>
+    </section>
+
+    <section id="menu" class="section menu-section">
+      <div class="section-head">
+        <div><span class="eyebrow">TODAY'S FAVOURITES</span><h2>Popular dishes</h2></div>
+        <div class="menu-controls">
+          <input id="searchInput" type="search" placeholder="🔎 Search dishes..." />
+          <select id="dietFilter"><option value="All">All dietary</option><option>Veg</option><option>Non-Veg</option><option>Vegan</option><option>Gluten-Free</option></select>
+        </div>
+      </div>
+      <div id="foodGrid" class="food-grid"></div>
+    </section>
+
+    <section id="offers" class="section offers-section">
+      <div class="offer-banner">
+        <div><span class="eyebrow">LIMITED TIME</span><h2>Get 20% OFF your first order!</h2><p>Use code <strong>FRESH20</strong> at checkout. Maximum discount ₹150.</p><button class="primary-btn" onclick="applyCoupon('FRESH20')">Apply Offer</button></div>
+        <div class="offer-emoji">🍕🥤🍔</div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div class="about-image"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=85" alt="Restaurant interior"></div>
+      <div class="about-copy"><span class="eyebrow">OUR STORY</span><h2>Made for people who love good food.</h2><p>FreshBite brings local restaurants and hungry customers together in one simple, friendly platform. We believe ordering food should feel as enjoyable as eating it.</p><div class="about-points"><div>✓ Fresh ingredients</div><div>✓ Trusted restaurants</div><div>✓ Secure checkout</div><div>✓ Live order updates</div></div></div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div><span class="eyebrow">GET IN TOUCH</span><h2>We'd love to hear from you.</h2><p>Have a question, suggestion, or restaurant partnership idea?</p><div class="contact-info"><span>📍 Chennai, Tamil Nadu</span><span>📞 +91 98765 43210</span><span>✉️ hello@freshbite.demo</span><span>🕐 10:00 AM – 11:00 PM</span></div></div>
+      <form id="contactForm" class="contact-form"><input required placeholder="Your name"><input required type="email" placeholder="Email address"><textarea required rows="5" placeholder="Your message"></textarea><button class="primary-btn" type="submit">Send Message →</button></form>
+    </section>
+  </main>
+
+  <footer><div class="brand"><span class="brand-mark">🍕</span><span>Fresh<span>Bite</span></span></div><p>Fresh food, happy moments. © 2026 FreshBite.</p><div><a href="#about">About</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></div></footer>
+
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-head"><h2>Your Cart</h2><button id="closeCart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-empty" id="cartEmpty">🛒<h3>Your cart is empty</h3><p>Add something delicious!</p></div>
+    <div class="cart-summary" id="cartSummary">
+      <div><span>Subtotal</span><b id="subtotal">₹0</b></div>
+      <div><span>Delivery</span><b id="delivery">₹40</b></div>
+      <div class="discount-row"><span>Discount</span><b id="discount">-₹0</b></div>
+      <hr><div class="total"><span>Total</span><b id="total">₹0</b></div>
+      <button class="primary-btn full" id="checkoutBtn">Proceed to Checkout →</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <div id="checkoutModal" class="modal">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" data-close="checkoutModal">×</button>
+      <div class="checkout-header"><span class="eyebrow">SECURE CHECKOUT</span><h2>Complete your order</h2></div>
+      <div class="checkout-layout">
+        <form id="checkoutForm">
+          <label>Delivery address<input id="address" required placeholder="House no., street, city"></label>
+          <label>Delivery time<select id="deliveryTime"><option>ASAP (25–35 min)</option><option>Today, 7:00 PM</option><option>Today, 8:00 PM</option><option>Today, 9:00 PM</option></select></label>
+          <label>Payment method<select id="payment"><option>Cash on Delivery</option><option>UPI (Simulation)</option><option>Credit / Debit Card (Simulation)</option></select></label>
+          <label>Coupon code<input id="coupon" placeholder="Try FRESH20"></label>
+          <button class="primary-btn full" type="submit">Place Order 🎉</button>
+        </form>
+        <div class="order-preview"><h3>Order summary</h3><div id="checkoutItems"></div><hr><div><span>Subtotal</span><b id="checkoutSubtotal">₹0</b></div><div><span>Discount</span><b id="checkoutDiscount">₹0</b></div><div class="big-total"><span>Total</span><b id="checkoutTotal">₹0</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="loginModal">×</button>
+      <span class="auth-icon">👋</span><span class="eyebrow">WELCOME BACK</span><h2>Login to FreshBite</h2>
+      <form id="loginForm"><input type="email" required placeholder="Email address"><input type="password" required minlength="4" placeholder="Password"><button class="primary-btn full">Login</button></form>
+      <p class="small">Demo authentication — no real account is created.</p>
+    </div>
+  </div>
+
+  <div id="productModal" class="modal">
+    <div class="modal-card product-modal">
+      <button class="modal-close" data-close="productModal">×</button>
+      <div id="productDetail"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
